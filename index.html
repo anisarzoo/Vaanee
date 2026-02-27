@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaanee - Collection of Indian Dohas</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --parchment-light: #f0e6d2;
+            --parchment: #e8dcc7;
+            --old-paper: #d4c4a8;
+            --aged-brown: #a68b5b;
+            --dark-brown: #8b6f47;
+            --ink-brown: #6b4e37;
+            --deep-ink: #4a3429;
+            --gold-accent: #d4af37;
+            --gold-dark: #b8941f;
+            --warm-shadow: rgba(107, 78, 55, 0.3);
+            --border-color: rgba(166, 139, 91, 0.4);
+            --vintage-red: #8b4513;
+            --text-muted: #7d5a3c;
+            --stop-red: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            line-height: 1.6;
+            color: var(--deep-ink);
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(166, 139, 91, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 111, 71, 0.06) 0%, transparent 50%),
+                linear-gradient(135deg, var(--parchment-light) 0%, var(--parchment) 50%, var(--old-paper) 100%);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 25% 35%, rgba(107, 78, 55, 0.025) 1px, transparent 1px),
+                radial-gradient(circle at 75% 65%, rgba(166, 139, 91, 0.02) 1px, transparent 1px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 2000px;
+            margin: 0 auto;
+            padding: 20px 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(240, 230, 210, 0.98) 0%, 
+                    rgba(232, 220, 199, 1) 50%,
+                    rgba(221, 200, 159, 0.95) 100%);
+            border: 3px solid var(--gold-accent);
+            border-radius: 20px;
+            padding: 35px 45px;
+            box-shadow: 
+                0 10px 35px var(--warm-shadow),
+                inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-shadow: 
+                2px 2px 0 rgba(255, 255, 255, 0.8),
+                4px 4px 8px rgba(107, 78, 55, 0.3);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-style: italic;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+            background: 
+                linear-gradient(145deg, 
+                    rgba(240, 230, 210, 0.9) 0%, 
+                    rgba(232, 220, 199, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 25px var(--warm-shadow);
+        }
+
+        .search-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 16px 22px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 30px;
+            font-size: 17px;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--deep-ink);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--gold-dark);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--ink-brown);
+            font-size: 1.05rem;
+        }
+
+        .custom-select-container {
+            position: relative;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .author-filter {
+            opacity: 0;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .custom-select-btn {
+            width: 100%;
+            padding: 14px 45px 14px 20px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.98);
+            color: var(--deep-ink);
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 3px 10px rgba(107, 78, 55, 0.15),
+                inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            text-align: left;
+            position: relative;
+        }
+
+        .custom-select-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%) rotate(0deg);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid var(--gold-accent);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .custom-select-btn.active::after {
+            transform: translateY(-50%) rotate(180deg);
+            border-top-color: var(--vintage-red);
+        }
+
+        .custom-select-btn:hover {
+            background: 
+                linear-gradient(145deg, 
+                    var(--gold-accent) 0%, 
+                    var(--gold-dark) 100%);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(107, 78, 55, 0.25),
+                inset 0 1px 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .custom-select-btn:hover::after {
+            border-top-color: white;
+        }
+
+        .custom-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            border: 2px solid var(--gold-accent);
+            border-radius: 12px;
+            box-shadow: 
+                0 12px 40px rgba(107, 78, 55, 0.4),
+                inset 0 1px 3px rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            max-height: 300px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(166, 139, 91, 0.4) transparent;
+        }
+
+        .custom-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .custom-dropdown::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-dropdown::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-dropdown::-webkit-scrollbar-thumb {
+            background: rgba(166, 139, 91, 0.4);
+            border-radius: 3px;
+        }
+
+        .custom-option {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            border-bottom: 1px solid rgba(166, 139, 91, 0.08);
+        }
+
+        .custom-option:last-child {
+            border-bottom: none;
+        }
+
+        .custom-option:hover {
+            background: var(--gold-accent);
+            color: white;
+        }
+
+        .custom-option.selected {
+            background: rgba(139, 69, 19, 0.1);
+            color: var(--vintage-red);
+            font-weight: 600;
+        }
+
+        .custom-option.selected:hover {
+            background: var(--vintage-red);
+            color: white;
+        }
+
+        .toggle-btn {
+            padding: 14px 20px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--deep-ink);
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toggle-btn:hover {
+            background: var(--gold-accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 78, 55, 0.2);
+        }
+
+        .toggle-btn.active {
+            background: var(--vintage-red);
+            color: white;
+            border-color: var(--vintage-red);
+        }
+
+        .dohas-grid {
+            display: grid;
+            gap: 38px;
+            max-width: 1900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 1400px) {
+            .dohas-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1100px) and (max-width: 1399px) {
+            .dohas-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 800px) and (max-width: 1099px) {
+            .dohas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 799px) {
+            .dohas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .doha-card {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(255, 255, 255, 0.95) 0%, 
+                    rgba(240, 230, 210, 0.9) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 35px;
+            height: 650px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 
+                0 6px 25px var(--warm-shadow),
+                inset 0 1px 3px rgba(240, 230, 210, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .doha-card::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid rgba(166, 139, 91, 0.25);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .doha-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 
+                0 12px 35px rgba(107, 78, 55, 0.25),
+                inset 0 1px 3px rgba(240, 230, 210, 0.9);
+            border-color: var(--gold-accent);
+        }
+
+        .doha-text {
+            font-size: 1.35rem;
+            line-height: 1.7;
+            margin-bottom: 6px;
+            color: var(--deep-ink);
+            font-weight: 600;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 4px solid var(--gold-accent);
+            padding-left: 18px;
+        }
+
+        .doha-author-inline {
+            text-align: right;
+            font-size: 1rem;
+            color: var(--ink-brown);
+            font-style: italic;
+            margin-bottom: 4px;
+            font-weight: 600;
+            padding-right: 10px;
+            margin-top: -15px;
+        }
+
+        .translation-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .translation-btn {
+            background: rgba(166, 139, 91, 0.12);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            color: var(--ink-brown);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .translation-btn:hover {
+            background: var(--gold-accent);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .translation-btn.active {
+            background: var(--vintage-red);
+            color: white;
+        }
+
+        .translation-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .doha-meaning {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-style: italic;
+            background: rgba(166, 139, 91, 0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(166, 139, 91, 0.2);
+            height: 260px;
+            line-height: 1.7;
+            display: block;
+            padding: 25px 35px 25px 25px;
+            margin-left: -5px;
+            margin-right: -5px;
+            width: calc(100% + 10px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .doha-meaning::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .doha-meaning::-webkit-scrollbar-track {
+            background: rgba(166, 139, 91, 0.1);
+            border-radius: 4px;
+            margin: 8px 0;
+        }
+
+        .doha-meaning::-webkit-scrollbar-thumb {
+            background: rgba(166, 139, 91, 0.4);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .doha-meaning::-webkit-scrollbar-thumb:hover {
+            background: rgba(166, 139, 91, 0.6);
+        }
+
+        .doha-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--gold-accent);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: var(--gold-accent);
+            color: white;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 78, 55, 0.3);
+        }
+
+        .action-btn.active {
+            background: var(--vintage-red);
+            color: white;
+            border-color: var(--vintage-red);
+        }
+
+        .action-btn.playing {
+            background: var(--stop-red) !important;
+            color: white !important;
+            border-color: var(--stop-red) !important;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(220, 38, 38, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+            }
+        }
+
+        .no-results, .loading-more {
+            text-align: center;
+            color: var(--deep-ink);
+            font-size: 1.25rem;
+            margin: 55px auto;
+            background: rgba(166, 139, 91, 0.08);
+            border: 2px solid var(--border-color);
+            padding: 45px;
+            border-radius: 15px;
+        }
+
+        .loading-spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--gold-accent);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            animation: spin 1s linear infinite;
+            margin: 18px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 0;
+            width: 45px;
+            height: 45px;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(255, 255, 255, 0.95) 0%, 
+                    rgba(240, 230, 210, 0.9) 100%);
+            border: 2px solid var(--gold-accent);
+            border-right: none;
+            border-radius: 25px 0 0 25px;
+            color: var(--gold-accent);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 
+                -6px 6px 20px rgba(107, 78, 55, 0.3),
+                inset 2px 1px 3px rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-to-top.visible {
+            display: flex;
+            animation: slideInFromRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .scroll-to-top:hover {
+            background: 
+                linear-gradient(135deg, 
+                    var(--gold-accent) 0%, 
+                    var(--gold-dark) 100%);
+            color: white;
+            border-left-color: var(--gold-dark);
+            transform: translateX(-5px) scale(1.05);
+            box-shadow: 
+                -8px 8px 25px rgba(107, 78, 55, 0.4),
+                inset 2px 1px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 85px;
+            right: 25px;
+            background: linear-gradient(145deg, var(--vintage-red), var(--gold-dark));
+            color: white;
+            padding: 16px 22px;
+            border-radius: 15px;
+            transform: translateX(120%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(107, 78, 55, 0.3);
+            max-width: 250px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 25px;
+            }
+
+            .header {
+                padding: 20px 25px;
+                margin-bottom: 25px;
+                border-radius: 15px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+                margin-bottom: 8px;
+                letter-spacing: 1px;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .header::before {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                border-radius: 10px;
+            }
+
+            .doha-card {
+                padding: 30px;
+                height: 620px;
+            }
+
+            .doha-text {
+                font-size: 1.3rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+                padding: 20px;
+            }
+
+            .filter-group {
+                justify-content: center;
+            }
+
+            .search-container {
+                min-width: auto;
+            }
+
+            .doha-meaning {
+                height: 240px;
+                font-size: 1.05rem;
+                padding: 20px 30px 20px 20px;
+                margin-left: -3px;
+                margin-right: -3px;
+                width: calc(100% + 6px);
+            }
+
+            .doha-author-inline {
+                font-size: 0.95rem;
+            }
+
+            .dohas-grid {
+                gap: 32px;
+            }
+
+            .custom-select-container {
+                min-width: 180px;
+            }
+
+            .custom-select-btn {
+                font-size: 15px;
+                padding: 12px 40px 12px 18px;
+            }
+
+            .custom-dropdown {
+                max-height: 250px;
+            }
+
+            .scroll-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                bottom: 25px;
+            }
+
+            .toast {
+                bottom: 75px;
+                right: 20px;
+                max-width: 200px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .scroll-to-top:focus,
+        .action-btn:focus,
+        .translation-btn:focus,
+        .toggle-btn:focus,
+        .custom-select-btn:focus,
+        .custom-option:focus {
+            outline: 3px solid rgba(212, 175, 55, 0.5);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><a href="index.html" style="text-decoration:none;color:inherit;">वाणी</a></h1>
+            <p>Ancient Indian Wisdom Collection</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" id="searchBar" class="search-bar" placeholder="Search poetry... (try: dheere, prem, sukh)">
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Author:</span>
+                <div class="custom-select-container">
+                    <select id="authorFilter" class="author-filter">
+                        <option value="">All Authors</option>
+                        <option value="Kabir">Kabir</option>
+                        <option value="Rahim">Rahim</option>
+                        <option value="Tulsidas">Tulsidas</option>
+                        <option value="Surdas">Surdas</option>
+                        <option value="Meera Bai">Meera Bai</option>
+                        <option value="Bihari">Bihari</option>
+                        <option value="Ghalib">Mirza Ghalib</option>
+                        <option value="Raskhan">Raskhan</option>
+                        <option value="Keshavdas">Keshavdas</option>
+                        <option value="Bhushan">Bhushan</option>
+                        <option value="Dev">Dev</option>
+                        <option value="Matiram">Matiram</option>
+                    </select>
+                    
+                    <button class="custom-select-btn" id="customSelectBtn">All Authors</button>
+                    
+                    <div class="custom-dropdown" id="customDropdown">
+                    </div>
+                </div>
+            </div>
+            
+            <button id="favoritesToggle" class="toggle-btn">Favorites</button>
+        </div>
+
+        <div class="dohas-grid" id="dohasGrid">
+        </div>
+
+        <div id="loadingMore" class="loading-more" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Loading more verses...</p>
+        </div>
+    </div>
+
+    <button id="scrollToTop" class="scroll-to-top" title="Scroll to top">↑</button>
+    <div id="toast" class="toast"></div>
+
+    <script>
+        class VaaneeApp {
+            constructor() {
+                this.allDohas = [];
+                this.displayedDohas = [];
+                this.filteredDohas = [];
+                this.favorites = this.loadFavorites();
+                this.showingFavorites = false;
+                this.selectedAuthor = '';
+                this.currentPlayingIndex = -1;
+                this.isPlaying = false;
+                this.speechReady = false;
+                this.selectedVoice = null;
+                
+                this.itemsPerLoad = 60;
+                this.currentPage = 0;
+                this.isLoading = false;
+                this.hasMoreData = true;
+                
+                this.translationCache = new Map();
+                this.maxCacheSize = 100;
+                
+                this.authorOptions = [
+                        { value: '', text: 'All Authors' },
+                        { value: 'Kabir', text: 'Kabir' },
+                        { value: 'Rahim', text: 'Rahim' },
+                        { value: 'Tulsidas', text: 'Tulsidas' },
+                        { value: 'Surdas', text: 'Surdas' },
+                        { value: 'Meera Bai', text: 'Meera Bai' },
+                        { value: 'Bihari', text: 'Bihari' },
+                        { value: 'Ghalib', text: 'Mirza Ghalib' },
+                        { value: 'Raskhan', text: 'Raskhan' },
+                        { value: 'Keshavdas', text: 'Keshavdas' },
+                        { value: 'Bhushan', text: 'Bhushan' },
+                        { value: 'Dev', text: 'Dev' },
+                        { value: 'Matiram', text: 'Matiram' }
+                ];
+                
+                this.init();
+            }
+
+            init() {
+                this.initElements();
+                this.initVoiceSystem();
+                this.loadDohas();
+                this.bindEvents();
+                this.setupScrollHandlers();
+                this.initCustomSelect();
+                // Check for doha param in URL
+                const params = new URLSearchParams(window.location.search);
+                const dohaId = params.get('doha');
+                if (dohaId) {
+                    this.showSingleDoha(dohaId);
+                }
+            }
+
+            initElements() {
+                this.searchBar = document.getElementById('searchBar');
+                this.authorFilter = document.getElementById('authorFilter');
+                this.favoritesToggle = document.getElementById('favoritesToggle');
+                this.dohasGrid = document.getElementById('dohasGrid');
+                this.loadingMore = document.getElementById('loadingMore');
+                this.toast = document.getElementById('toast');
+                this.scrollToTop = document.getElementById('scrollToTop');
+                this.customSelectBtn = document.getElementById('customSelectBtn');
+                this.customDropdown = document.getElementById('customDropdown');
+            }
+
+            initVoiceSystem() {
+                console.log('🎤 Initializing reliable voice system');
+                this.loadBestVoices();
+            }
+
+            loadBestVoices() {
+                const updateVoices = () => {
+                    this.voices = speechSynthesis.getVoices();
+                    
+                    if (this.voices.length > 0) {
+                        console.log(`🎵 Found ${this.voices.length} voices`);
+                        
+                        // Select best Hindi voice available
+                        this.selectedVoice = 
+                            this.voices.find(v => v.lang.includes('hi') && v.localService) ||
+                            this.voices.find(v => v.lang.includes('hi')) ||
+                            this.voices.find(v => v.lang.includes('en-IN')) ||
+                            this.voices[0];
+                        
+                        this.speechReady = true;
+                        
+                        if (this.selectedVoice) {
+                            console.log(`🎤 Selected voice: ${this.selectedVoice.name} (${this.selectedVoice.lang})`);
+                        }
+                    }
+                };
+                
+                if (speechSynthesis.getVoices().length > 0) {
+                    updateVoices();
+                } else {
+                    speechSynthesis.addEventListener('voiceschanged', updateVoices);
+                    setTimeout(updateVoices, 100);
+                }
+            }
+
+            initCustomSelect() {
+                this.populateDropdown();
+                
+                this.customSelectBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.toggleCustomDropdown();
+                });
+
+                this.customDropdown.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('custom-option')) {
+                        this.selectCustomOption(e.target);
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.custom-select-container')) {
+                        this.closeCustomDropdown();
+                    }
+                });
+            }
+
+            populateDropdown() {
+                this.customDropdown.innerHTML = '';
+                
+                this.authorOptions.forEach((option) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = `custom-option ${option.value === '' ? 'selected' : ''}`;
+                    optionDiv.dataset.value = option.value;
+                    optionDiv.textContent = option.text;
+                    this.customDropdown.appendChild(optionDiv);
+                });
+            }
+
+            toggleCustomDropdown() {
+                const isOpen = this.customDropdown.classList.contains('show');
+                if (isOpen) {
+                    this.closeCustomDropdown();
+                } else {
+                    this.openCustomDropdown();
+                }
+            }
+
+            openCustomDropdown() {
+                this.populateDropdown();
+                this.customDropdown.classList.add('show');
+                this.customSelectBtn.classList.add('active');
+            }
+
+            closeCustomDropdown() {
+                this.customDropdown.classList.remove('show');
+                this.customSelectBtn.classList.remove('active');
+            }
+
+            selectCustomOption(optionElement) {
+                this.customDropdown.querySelectorAll('.custom-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+
+                optionElement.classList.add('selected');
+                this.customSelectBtn.textContent = optionElement.textContent;
+
+                const value = optionElement.dataset.value;
+                this.authorFilter.value = value;
+                this.selectedAuthor = value;
+                this.applyFilters();
+                this.closeCustomDropdown();
+            }
+
+            async loadDohas() {
+                try {
+                    const response = await fetch('./dohas.json');
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    this.allDohas = await response.json();
+                    // Shuffle dohas for random order
+                    this.shuffleArray(this.allDohas);
+                    this.filteredDohas = [...this.allDohas];
+                    this.loadInitialDohas();
+                    console.log('📚 Loaded', this.allDohas.length, 'dohas successfully');
+                } catch (error) {
+                    console.error('Error loading dohas:', error);
+                    this.dohasGrid.innerHTML = `
+                        <div class="no-results">
+                            <p><strong>Missing dohas.json file!</strong></p>
+                            <p>Please upload your dohas.json file to the same folder as this HTML file.</p>
+                            <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.8;">Error: ${error.message}</p>
+                        </div>
+                    `;
+                }
+            }
+
+            shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            loadInitialDohas() {
+                const initial = this.filteredDohas.slice(0, this.itemsPerLoad);
+                this.displayedDohas = initial;
+                this.currentPage = 1;
+                this.hasMoreData = this.itemsPerLoad < this.filteredDohas.length;
+                this.renderDohas();
+            }
+
+            loadMoreDohas() {
+                if (this.isLoading || !this.hasMoreData) return;
+                
+                this.isLoading = true;
+                this.loadingMore.style.display = 'block';
+                
+                requestAnimationFrame(() => {
+                    const start = this.currentPage * this.itemsPerLoad;
+                    const end = start + this.itemsPerLoad;
+                    const newDohas = this.filteredDohas.slice(start, end);
+                    
+                    if (newDohas.length === 0) {
+                        this.hasMoreData = false;
+                        this.loadingMore.style.display = 'none';
+                        return;
+                    }
+                    
+                    this.displayedDohas = [...this.displayedDohas, ...newDohas];
+                    this.currentPage++;
+                    
+                    if (end >= this.filteredDohas.length) {
+                        this.hasMoreData = false;
+                    }
+                    
+                    this.renderDohas();
+                    this.isLoading = false;
+                    this.loadingMore.style.display = 'none';
+                });
+            }
+
+            setupScrollHandlers() {
+                let ticking = false;
+                
+                const handleScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            if (window.pageYOffset > 300) {
+                                this.scrollToTop.classList.add('visible');
+                            } else {
+                                this.scrollToTop.classList.remove('visible');
+                            }
+                            
+                            const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+                            if (scrollTop + clientHeight >= scrollHeight - 200) {
+                                this.loadMoreDohas();
+                            }
+                            
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+                
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                
+                this.scrollToTop.addEventListener('click', () => {
+                    window.scrollTo({ 
+                        top: 0, 
+                        behavior: 'smooth' 
+                    });
+                });
+            }
+
+            bindEvents() {
+                let searchTimeout;
+                this.searchBar.addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => this.applyFilters(), 200);
+                });
+
+                this.favoritesToggle.addEventListener('click', () => this.toggleFavorites());
+            }
+
+            async translateToHindi(text) {
+                if (this.translationCache.has(text)) {
+                    return this.translationCache.get(text);
+                }
+
+                try {
+                    const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|hi`);
+                    const result = await response.json();
+                    
+                    if (result.responseStatus === 200) {
+                        const translation = result.responseData.translatedText;
+                        
+                        if (this.translationCache.size >= this.maxCacheSize) {
+                            const firstKey = this.translationCache.keys().next().value;
+                            this.translationCache.delete(firstKey);
+                        }
+                        
+                        this.translationCache.set(text, translation);
+                        return translation;
+                    }
+                } catch (error) {
+                    console.error('Translation error:', error);
+                }
+                
+                return text;
+            }
+
+            // ✅ FIXED: Simplified but powerful search algorithm
+            searchDohas(searchTerm, dohas) {
+                const lowerTerm = searchTerm.toLowerCase().trim();
+                if (!lowerTerm) return dohas;
+
+                console.log('🔍 Searching for:', lowerTerm);
+
+                // Enhanced transliteration map
+                const transliterationMap = {
+                    'dheere': ['धीरे', 'धीरे-धीरे'],
+                    'dhire': ['धीरे'],
+                    'slow': ['धीरे'],
+                    'slowly': ['धीरे'],
+                    'mana': ['मना', 'मन'],
+                    'man': ['मन', 'मना'],
+                    'mind': ['मन'],
+                    'heart': ['मन', 'दिल', 'हृदय'],
+                    'prem': ['प्रेम'],
+                    'prema': ['प्रेम'],
+                    'love': ['प्रेम', 'प्यार', 'मोहब्बत'],
+                    'pyar': ['प्यार'],
+                    'sukh': ['सुख'],
+                    'happiness': ['सुख', 'खुशी'],
+                    'khushi': ['खुशी'],
+                    'dukh': ['दुःख', 'दुख'],
+                    'sorrow': ['दुःख', 'गम'],
+                    'guru': ['गुरु'],
+                    'teacher': ['गुरु'],
+                    'bhakti': ['भक्ति'],
+                    'devotion': ['भक्ति'],
+                    'hari': ['हरि'],
+                    'ram': ['राम'],
+                    'krishna': ['कृष्ण'],
+                    'kanha': ['कान्हा'],
+                    'sant': ['संत'],
+                    'saint': ['संत'],
+                    'sadhu': ['साधु'],
+                    'gyan': ['ज्ञान'],
+                    'knowledge': ['ज्ञान'],
+                    'kabir': ['कबीर'],
+                    'rahim': ['रहीम'],
+                    'sab': ['सब'],
+                    'kuch': ['कुछ'],
+                    'hoy': ['होय'],
+                    'hoya': ['होय'],
+                    'mali': ['माली'],
+                    'gardener': ['माली'],
+                    'sinche': ['सींचे'],
+                    'ghada': ['घड़ा'],
+                    'ritu': ['ऋतु'],
+                    'season': ['ऋतु'],
+                    'phal': ['फल'],
+                    'fruit': ['फल']
+                };
+
+                let searchWords = [lowerTerm];
+                
+                // Add transliterated versions
+                if (transliterationMap[lowerTerm]) {
+                    searchWords = [...searchWords, ...transliterationMap[lowerTerm]];
+                }
+
+                // Add partial matches for compound searches
+                const words = lowerTerm.split(/\s+/);
+                words.forEach(word => {
+                    if (transliterationMap[word]) {
+                        searchWords = [...searchWords, ...transliterationMap[word]];
+                    }
+                });
+
+                // Remove duplicates
+                searchWords = [...new Set(searchWords)];
+
+                const results = dohas.filter(doha => {
+                    return searchWords.some(word => {
+                        const searchWord = word.toLowerCase();
+                        return doha.text.toLowerCase().includes(searchWord) ||
+                               doha.meaning.toLowerCase().includes(searchWord) ||
+                               doha.author.toLowerCase().includes(searchWord);
+                    });
+                });
+
+                console.log('✅ Found', results.length, 'matches for search terms:', searchWords);
+                return results;
+            }
+
+            applyFilters() {
+                const searchTerm = this.searchBar.value.toLowerCase().trim();
+                
+                this.currentPage = 0;
+                this.displayedDohas = [];
+                this.hasMoreData = true;
+                
+                let base = this.showingFavorites ? 
+                    this.allDohas.filter(doha => this.favorites.includes(doha.id)) : 
+                    [...this.allDohas];
+                
+                if (this.selectedAuthor) {
+                    base = base.filter(doha => doha.author.toLowerCase().includes(this.selectedAuthor.toLowerCase()));
+                }
+                
+                this.filteredDohas = this.searchDohas(searchTerm, base);
+                this.loadInitialDohas();
+            }
+
+            toggleFavorites() {
+                this.showingFavorites = !this.showingFavorites;
+                
+                this.currentPage = 0;
+                this.displayedDohas = [];
+                this.hasMoreData = true;
+                
+                if (this.showingFavorites) {
+                    this.favoritesToggle.textContent = 'All Poetry';
+                    this.favoritesToggle.classList.add('active');
+                } else {
+                    this.favoritesToggle.textContent = 'Favorites';
+                    this.favoritesToggle.classList.remove('active');
+                }
+                
+                this.applyFilters();
+            }
+
+            renderDohas() {
+                if (this.currentPage <= 1) {
+                    this.dohasGrid.innerHTML = '';
+                }
+
+                if (this.displayedDohas.length === 0) {
+                    const message = this.showingFavorites ? 
+                        'No favorite poetry found. Start your collection by clicking the ⭐ button!' :
+                        'No poetry found matching your search.';
+                    
+                    this.dohasGrid.innerHTML = `<div class="no-results">${message}</div>`;
+                    return;
+                }
+
+                const existing = this.dohasGrid.children.length;
+                const newDohas = this.displayedDohas.slice(existing);
+                
+                const fragment = document.createDocumentFragment();
+                
+                newDohas.forEach((doha, index) => {
+                    const globalIndex = existing + index;
+                    const card = this.createDohaCard(doha, globalIndex);
+                    fragment.appendChild(card);
+                });
+                
+                this.dohasGrid.appendChild(fragment);
+            }
+
+            createDohaCard(doha, index) {
+                const card = document.createElement('div');
+                card.className = 'doha-card';
+                card.innerHTML = `
+                    <div class="doha-text">${doha.text}</div>
+                    <div class="doha-author-inline">~ ${doha.author}</div>
+                    <div class="translation-toggle">
+                        <button class="translation-btn" data-index="${index}">English</button>
+                    </div>
+                    <div class="doha-meaning" id="meaning-${index}">${doha.meaning}</div>
+                    <div class="doha-actions">
+                        <button class="action-btn" data-play="${index}" title="Listen">🎧</button>
+                        <button class="action-btn" data-copy="${index}" title="Copy">📋</button>
+                        <button class="action-btn" data-share="${index}" title="Share">🔗</button>
+                        <button class="action-btn ${this.favorites.includes(doha.id) ? 'active' : ''}" 
+                                data-favorite="${index}" title="Favorite">⭐</button>
+                    </div>
+                `;
+                
+                this.attachCardEvents(card, index);
+                return card;
+            }
+
+            attachCardEvents(card, index) {
+                const translateBtn = card.querySelector(`[data-index="${index}"]`);
+                const playBtn = card.querySelector(`[data-play="${index}"]`);
+                const copyBtn = card.querySelector(`[data-copy="${index}"]`);
+                const favoriteBtn = card.querySelector(`[data-favorite="${index}"]`);
+                const shareBtn = card.querySelector(`[data-share="${index}"]`);
+                
+                translateBtn.addEventListener('click', () => this.toggleTranslation(index));
+                playBtn.addEventListener('click', () => this.playReliableVoice(index)); // ✅ Fixed voice method
+                copyBtn.addEventListener('click', () => this.copyDoha(index));
+                favoriteBtn.addEventListener('click', () => this.toggleFavorite(index));
+                if (shareBtn) {
+                    shareBtn.addEventListener('click', () => this.shareDoha(index));
+                }
+            }
+
+            async toggleTranslation(index) {
+                const doha = this.displayedDohas[index];
+                const meaningDiv = document.getElementById(`meaning-${index}`);
+                const translateBtn = document.querySelector(`[data-index="${index}"]`);
+                
+                if (translateBtn.textContent === 'English') {
+                    translateBtn.disabled = true;
+                    translateBtn.textContent = 'Loading...';
+                    
+                    try {
+                        const hindi = await this.translateToHindi(doha.meaning);
+                        meaningDiv.textContent = hindi;
+                        translateBtn.textContent = 'हिंदी';
+                        translateBtn.classList.add('active');
+                    } catch (error) {
+                        console.error('Translation error:', error);
+                        meaningDiv.textContent = doha.meaning;
+                        translateBtn.textContent = 'English';
+                    } finally {
+                        translateBtn.disabled = false;
+                    }
+                } else {
+                    meaningDiv.textContent = doha.meaning;
+                    translateBtn.textContent = 'English';
+                    translateBtn.classList.remove('active');
+                }
+            }
+
+            // ✅ FIXED: Reliable voice system with proper error handling
+            playReliableVoice(index) {
+                const doha = this.displayedDohas[index];
+                const playBtn = document.querySelector(`[data-play="${index}"]`);
+                
+                console.log('🎤 Playing reliable voice');
+
+                if (!window.speechSynthesis) {
+                    this.showToast('⚠️ Speech not supported in this browser');
+                    return;
+                }
+
+                if (!this.speechReady || !this.selectedVoice) {
+                    this.showToast('⏳ Loading voice...');
+                    this.loadBestVoices(); // Try reloading voices
+                    return;
+                }
+
+                // Handle play/stop toggle
+                if (this.currentPlayingIndex === index && this.isPlaying) {
+                    speechSynthesis.cancel();
+                    this.resetPlayButton(playBtn);
+                    this.isPlaying = false;
+                    this.currentPlayingIndex = -1;
+                    return;
+                }
+
+                // Stop any other audio first
+                if (this.isPlaying) {
+                    speechSynthesis.cancel();
+                    if (this.currentPlayingIndex >= 0) {
+                        const prevBtn = document.querySelector(`[data-play="${this.currentPlayingIndex}"]`);
+                        if (prevBtn) this.resetPlayButton(prevBtn);
+                    }
+                }
+
+                // Start reliable audio
+                this.startReliableAudio(doha, playBtn, index);
+            }
+
+            startReliableAudio(doha, playBtn, index) {
+                try {
+                    // Cancel any existing speech
+                    speechSynthesis.cancel();
+                    
+                    const utterance = new SpeechSynthesisUtterance(doha.text);
+                    
+                    if (this.selectedVoice) {
+                        utterance.voice = this.selectedVoice;
+                        // Use voice's native language if available
+                        utterance.lang = this.selectedVoice.lang || 'hi-IN';
+                    } else {
+                        // Fallback to Hindi
+                        utterance.lang = 'hi-IN';
+                        console.warn('No selected voice, using default');
+                    }
+                    
+                    // Optimized settings for clear pronunciation
+                    utterance.volume = 1.0;
+                    utterance.rate = 0.8;  // Slightly slower for better clarity
+                    utterance.pitch = 1.0;  // Natural pitch
+                    
+                    // Update UI
+                    this.setPlayingButton(playBtn);
+                    this.currentPlayingIndex = index;
+                    this.isPlaying = true;
+                    this.showToast('🎵 Reciting...');
+                    
+                    // Event handlers
+                    utterance.onstart = () => {
+                        console.log('✅ Voice started successfully');
+                    };
+                    
+                    utterance.onend = () => {
+                        console.log('✅ Voice completed');
+                        this.resetPlayButton(playBtn);
+                        this.isPlaying = false;
+                        this.currentPlayingIndex = -1;
+                    };
+                    
+                    utterance.onerror = (event) => {
+                        console.error('❌ Voice error:', event.error);
+                        this.resetPlayButton(playBtn);
+                        this.isPlaying = false;
+                        this.currentPlayingIndex = -1;
+                        if (event.error !== 'interrupted') {
+                            this.showToast('⚠️ Audio error');
+                        }
+                    };
+                    
+                    // Start playback
+                    speechSynthesis.speak(utterance);
+                    
+                } catch (error) {
+                    console.error('💥 Voice system error:', error);
+                    this.resetPlayButton(playBtn);
+                    this.isPlaying = false;
+                    this.currentPlayingIndex = -1;
+                    this.showToast('⚠️ Audio failed');
+                }
+            }
+
+            setPlayingButton(playBtn) {
+                playBtn.textContent = '■';
+                playBtn.classList.add('playing');
+            }
+
+            resetPlayButton(playBtn) {
+                playBtn.textContent = '🎧';
+                playBtn.classList.remove('playing');
+            }
+
+            copyDoha(index) {
+                const doha = this.displayedDohas[index];
+                const meaningDiv = document.getElementById(`meaning-${index}`);
+                const currentMeaning = meaningDiv.textContent;
+                const text = `${doha.text}\n\nMeaning: ${currentMeaning}\n\n~ ${doha.author}`;
+                
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        this.showToast('📋 Copied!');
+                    }).catch(() => {
+                        this.fallbackCopy(text);
+                    });
+                } else {
+                    this.fallbackCopy(text);
+                }
+            }
+
+            fallbackCopy(text) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                
+                try {
+                    document.execCommand('copy');
+                    this.showToast('📋 Copied!');
+                } catch {
+                    this.showToast('⚠️ Copy failed');
+                }
+                
+                document.body.removeChild(textArea);
+            }
+
+            toggleFavorite(index) {
+                const doha = this.displayedDohas[index];
+                const favoriteBtn = document.querySelector(`[data-favorite="${index}"]`);
+                
+                if (this.favorites.includes(doha.id)) {
+                    this.favorites = this.favorites.filter(id => id !== doha.id);
+                    favoriteBtn.classList.remove('active');
+                    this.showToast('💔 Removed');
+                } else {
+                    this.favorites.push(doha.id);
+                    favoriteBtn.classList.add('active');
+                    this.showToast('⭐ Added!');
+                }
+                
+                this.saveFavorites();
+                
+                if (this.showingFavorites && !this.favorites.includes(doha.id)) {
+                    setTimeout(() => this.applyFilters(), 500);
+                }
+            }
+
+            loadFavorites() {
+                try {
+                    return JSON.parse(localStorage.getItem('vaanee-favorites') || '[]');
+                } catch {
+                    return [];
+                }
+            }
+
+            saveFavorites() {
+                try {
+                    localStorage.setItem('vaanee-favorites', JSON.stringify(this.favorites));
+                } catch (e) {
+                    console.warn('Could not save favorites');
+                }
+            }
+
+            showToast(message) {
+                this.toast.textContent = message;
+                this.toast.classList.add('show');
+                setTimeout(() => this.toast.classList.remove('show'), 2500);
+            }
+
+            shareDoha(index) {
+                const doha = this.displayedDohas[index];
+                if (!doha) return;
+                // Generate shareable link with doha id
+                const url = `${window.location.origin}${window.location.pathname}?doha=${doha.id}`;
+                navigator.clipboard.writeText(url)
+                    .then(() => {
+                        this.showToast('Shareable link copied!');
+                    })
+                    .catch(() => {
+                        this.showToast('Failed to copy link.');
+                    });
+            }
+
+            init() {
+                this.initElements();
+                this.initVoiceSystem();
+                this.loadDohas();
+                this.bindEvents();
+                this.setupScrollHandlers();
+                this.initCustomSelect();
+                // Check for doha param in URL
+                const params = new URLSearchParams(window.location.search);
+                const dohaId = params.get('doha');
+                if (dohaId) {
+                    this.showSingleDoha(dohaId);
+                }
+            }
+
+            showSingleDoha(dohaId) {
+                // Wait for dohas to load
+                const checkLoaded = () => {
+                    if (this.allDohas.length === 0) {
+                        setTimeout(checkLoaded, 100);
+                        return;
+                    }
+                    const doha = this.allDohas.find(d => String(d.id) === String(dohaId));
+                    if (doha) {
+                        this.displayedDohas = [doha];
+                        this.filteredDohas = [doha];
+                        this.currentPage = 1;
+                        this.hasMoreData = false;
+                        this.renderDohas();
+                    } else {
+                        this.dohasGrid.innerHTML = '<div class="no-results">Doha not found.</div>';
+                    }
+                };
+                checkLoaded();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new VaaneeApp();
+        });
+    </script>
+</body>
+</html>
